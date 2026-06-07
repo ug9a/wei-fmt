@@ -1,0 +1,13 @@
+[package]
+name = "wei-fmt"
+version = "0.1.0"
+edition = "2021"
+authors = ["ug9a"]
+description = "Exact wei to ether formatter"
+license = "MIT"
+
+[dependencies]
+
+[[bin]]
+name = "weifmt"
+path = "src/main.rs"
