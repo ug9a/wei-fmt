@@ -63,3 +63,49 @@ fn parse_decimals(value: String) -> Result<u32, WeifmtError> {
     }
     Ok(parsed)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::{parse_args, Cli, Command};
+
+    #[test]
+    fn parses_amount_and_default_decimals() {
+        let command = parse_args(["1234500000000000000"]).unwrap();
+        assert_eq!(
+            command,
+            Command::Format(Cli {
+                amount: "1234500000000000000".to_string(),
+                decimals: 18,
+            })
+        );
+    }
+
+    #[test]
+    fn parses_separate_decimals_flag() {
+        let command = parse_args(["1234", "--decimals", "2"]).unwrap();
+        assert_eq!(
+            command,
+            Command::Format(Cli {
+                amount: "1234".to_string(),
+                decimals: 2,
+            })
+        );
+    }
+
+    #[test]
+    fn parses_equals_decimals_flag() {
+        let command = parse_args(["1234", "--decimals=0"]).unwrap();
+        assert_eq!(
+            command,
+            Command::Format(Cli {
+                amount: "1234".to_string(),
+                decimals: 0,
+            })
+        );
+    }
+
+    #[test]
+    fn reports_help() {
+        assert_eq!(parse_args(["--help"]).unwrap(), Command::Help);
+    }
+}
