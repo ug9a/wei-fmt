@@ -30,3 +30,20 @@ impl fmt::Display for WeifmtError {
 }
 
 impl std::error::Error for WeifmtError {}
+
+#[cfg(test)]
+mod tests {
+    use super::WeifmtError;
+
+    #[test]
+    fn formats_display_messages() {
+        let err = WeifmtError::DecimalsOutOfRange {
+            value: "37".to_string(),
+            max: 36,
+        };
+        assert_eq!(
+            err.to_string(),
+            "decimals must be an integer from 0 to 36: 37"
+        );
+    }
+}
